@@ -4,8 +4,7 @@
 void loadPlayerTexture(Player& player)
 {
 
-
-     player.idleTexture = LoadTexture(
+    player.idleTexture = LoadTexture(
         "assets/custom/idle.png"
     );
  
@@ -155,7 +154,6 @@ void movePlayerWithKeyboard(Player& player, float deltaTime)
         }
     }
 
-    
 
     // Flip the sprite frames horizontally when the player faces left so both walking and idle animations match the direction.
     if (player.isFacingLeft) {
@@ -166,7 +164,6 @@ void movePlayerWithKeyboard(Player& player, float deltaTime)
         player.walkFrameRec.width = fabsf(player.walkFrameRec.width);
         player.idleFrameRec.width = fabsf(player.idleFrameRec.width);
     }
-
         
         
     // Idle animation
@@ -179,8 +176,6 @@ void movePlayerWithKeyboard(Player& player, float deltaTime)
 
         player.idleFrameRec.x = (float)player.currentIdleFrame * player.idleFrameRec.width;
     }
-
-    
 
 }
 

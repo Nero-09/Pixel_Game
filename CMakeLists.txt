@@ -13,6 +13,7 @@ file(GLOB_RECURSE SOURCES CONFIGURE_DEPENDS
     # src/player/*.cpp
 )
 
-add_executable(game ${SOURCES})
+add_executable(game ${SOURCES}
+    src/collision/collision.hpp)
 
 target_link_libraries(game PRIVATE raylib)

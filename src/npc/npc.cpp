@@ -1,9 +1,51 @@
-// #include <raylib.h>
+#include  "npc.hpp"
+#include <iostream>
 
-// #include <nlohmann/json.hpp>
-// using json = nlohmann::json;
+void loadNpcTexture(Npc &npc){
+    // npc.npcWizardTexture = LoadTexture("./assets/Pixel Crawler/Entities/Npc's/Wizzard/Idle/-Sheet.png");
+    npc.npcWizardTexture = LoadTexture("./assets/custom/Male Character.png");
+
+    npc.framesCounter = 0;
+    npc.frameSpeed = 5;
+    npc.currentIdleFrame = 0;
+
+    npc.npcWizardRec = {
+        0.0f,
+        0.0f,
+        (float)npc.npcWizardTexture.width / 4,
+        (float)npc.npcWizardTexture.height
+    };    
+
+}
+
+void runNpcWizardAnimation(Npc &npc, const json &map){
+    
+   for (const auto& layer : map["layers"]) {
+    std::string layerName = layer.value("name", "Objects Not Found");
+
+        if (layerName == "Npc" && layer.contains("objects")) {
+            for (const auto& obj : layer["objects"]) {
+                float x = obj.value("x", 0.0f);
+                float y = obj.value("y", 0.0f);
+        
+
+                npc.npcPosition = {x, y};
+            }
+        }
+    }    
+
+    npc.framesCounter++;
+
+    if(npc.framesCounter >= (60 / npc.frameSpeed)){
+        npc.framesCounter = 0;
+        npc.currentIdleFrame++;
+
+        if(npc.currentIdleFrame > 3)
+        npc.currentIdleFrame = 0;
+
+        npc.npcWizardRec.x = (float)npc.currentIdleFrame * npc.npcWizardRec.width;
+    }
 
 
-// void loadNpcTexture(){
-//     Texture2D npcWizard = LoadTexture("//assets/Pixel Crawler/Entities/Npc's/Wizzard/Idle/Idle-Sheet.png");
-// }
+
+}

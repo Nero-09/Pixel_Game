@@ -1,115 +1,42 @@
 
 #include <raylib.h>
 #include <raymath.h>
-
 #include <vector>
+#include <string>
 #include <fstream>
+
 #include <nlohmann/json.hpp>
 using json = nlohmann::json;
-#include <string>
 
-#include "map/loadMap.hpp"
+#include "map/tileMap.hpp"
 #include "player/player.hpp"
-
+#include "collision/collision.hpp"
+#include "npc/npc.hpp"
 
 int main(){
     const int screenWidth = 800;
-    // const int screenHeight = 450;
     const int screenHeight = 800;
 
     // Make the window resizable before initializing it.
     SetConfigFlags(FLAG_WINDOW_RESIZABLE);
     InitWindow(screenWidth, screenHeight, "Pixel Game");
 
-    // Open the exported Tiled JSON map.
-    std::ifstream file("./assets/beta-map.tmj");
+    // ================================
+    // Load The Map
+    // ================================
+    std::vector<TileSheet>tilesheets;
+    json map;
+    int mapWidth = 0;
+    int mapHeight = 0;
 
-    if (!file.is_open()) {
-        TraceLog(LOG_INFO, "File not found");
-        CloseWindow();
-        return 1;
-    }
-
-    // Parse the JSON file.
-    // The false argument prevents parsing errors from immediately throwing.
-    json map = json::parse(file, nullptr, false);
-
-    if(map.is_discarded()){
-        TraceLog(LOG_INFO, "Invalid JSON/.tmj file");
-        CloseWindow();
-        return 1;
-    }
-
-    // ==========================================
-    //  LOAD ALL TILESETS
-    // ==========================================
-
-    // Each tileset is stored inside this vector.
-    // We need all of them because different map tiles
-    // can belong to different tilesheets.
-    std::vector<TileSheet> tilesheets;
-
-    for (const auto& mapRender : map["tilesets"]) {
-
-        // Read tileset information from the JSON.
-        int firstgid = mapRender.value("firstgid", -1);
-        int columns = mapRender.value("columns", -1);
-        int tilecount = mapRender.value("tilecount", -1);
-
-        // Build the image path.
-        // Example: ./assets/tiles.png
-        std::string imagePath = "./assets/";
-        std::string image = imagePath + mapRender.value("image", "");
-
-        TraceLog(LOG_INFO, "firstgid %d, columns %d, image %s", firstgid, columns, image.c_str());
-
-        // Load the tilesheet image into GPU memory.
-        Texture2D texture = LoadTexture(image.c_str());
-
-        if(texture.id == 0){
-            TraceLog(LOG_ERROR, "Could not load picture: %s", image.c_str());
-
-            for(const TileSheet& sheet : tilesheets){
-                UnloadTexture(sheet.texture);
-            }
-
-            CloseWindow();
-            return 1;
-        }
-
-        // Create a TileSheet object and store its information.
-        TileSheet tileSheetCard;
-        tileSheetCard.firstgid = firstgid;
-        tileSheetCard.columns = columns;
-        tileSheetCard.tilecount = tilecount;
-        tileSheetCard.texture = texture;
-
-        // Add this tilesheet to our vector.
-        tilesheets.push_back(tileSheetCard);
-    }
-
-    // Debug information about the loaded tilesheets.
-    // TraceLog(LOG_INFO, "size: %d, firstgid: %d, columns: %d, texture: %d", (int) tilesheets.size(), tilesheets[7].firstgid, tilesheets[0].columns, tilesheets[0].texture.width);
-
-    // ==========================================
-    // 3. GET MAP DIMENSIONS
-    // ==========================================
-
-    // These are the number of tiles, NOT pixel dimensions.
-    int mapWidth = map.value("width", -1);
-    int mapHeight = map.value("height", -1);
-
-    // TraceLog(LOG_INFO, "width: %d, height: %d",mapWidth, mapHeight);
-
+    loadMap(map, tilesheets, mapWidth, mapHeight);
+    
     // ==========================================
     // Names of the components of the map
     // ==========================================
-    std::vector<std::string> tileSets = {"Grass", "Ground", "Roof", "Trees", "Bushes", "Props", "PlayerCharacter"};
 
-
-    // ==========================================
-    // GAME SETTINGS
-    // ==========================================
+    std::vector<std::string> behindPlayer = {"Grass", "Ground", "Bushes", "Props"};
+    std::vector<std::string> abovePlayer  = {"Roof", "Trees"};
 
     Color BackgroundCharcoal = { 40, 40, 40, 255 };
 
@@ -120,6 +47,23 @@ int main(){
     Player player;
     loadPlayerTexture(player);
 
+
+    // ===================================================
+    // Collisions
+    // ====================================================
+
+    std::vector<Rectangle> solids = getCollisionRects(map);
+
+
+    // ======================================
+    // Npc
+    // ======================================
+
+    Npc npc;
+    loadNpcTexture(npc);
+    // std::vector<Rectangle> npcRect = getNpcRec(npc, map);
+    // getNpcRec(map);
+    // Texture2D loadNpc = lodaNpcTexture();
 
     // =======================================
     // Camera
@@ -134,7 +78,7 @@ int main(){
     SetTargetFPS(60);
 
     // ==========================================
-    // 6. MAIN GAME LOOP
+    // MAIN GAME LOOP
     // ==========================================
 
     while(!WindowShouldClose()){
@@ -142,7 +86,20 @@ int main(){
         float deltaTime = GetFrameTime();
 
         // Save the player's position before movement.
+        // 1. Remember where we were
+        Vector2 oldPos = player.position;
+
+        // 2. Move
         movePlayerWithKeyboard(player, deltaTime);
+        runNpcWizardAnimation(npc, map);
+
+        // 3. Build the hitbox at the NEW position
+        Rectangle hitbox = { player.position.x + 24, player.position.y + 39, 16, 10 };
+
+        // 4. Inside a wall? Undo the move.
+        if(hitsSolid(hitbox, solids)){
+            player.position = oldPos;
+        }
 
         // ==========================================
         // Camera angle that follows the player
@@ -161,9 +118,20 @@ int main(){
 
         BeginMode2D(camera);
 
-        for(const auto &tileSetsName : tileSets){
-            loadMap(map, tileSetsName, mapWidth, tilesheets);
+        // for(const auto &tileSetsName : tileSets){
+        //     drawTileLayer(map, tileSetsName, mapWidth, tilesheets);
+        // }
+
+        for(const auto &name : behindPlayer){
+            drawTileLayer(map, name, mapWidth, tilesheets);
         }
+
+
+        // for(const auto &behind: behidPlayer){
+        //     drawTileLayer(map, behind, mapWidth, tilesheets);
+        // }
+
+        DrawTextureRec(npc.npcWizardTexture, npc.npcWizardRec, { 410, 230}, WHITE);
 
         // Draws the Player
         if(player.isPlayerWalking){
@@ -180,6 +148,11 @@ int main(){
 
         else{
             DrawTextureRec(player.idleTexture, player.idleFrameRec,player.position,WHITE);
+        }
+
+        // 3. Everything in front of the player
+        for(const auto &name : abovePlayer){
+            drawTileLayer(map, name, mapWidth, tilesheets);
         }
 
         EndMode2D();
