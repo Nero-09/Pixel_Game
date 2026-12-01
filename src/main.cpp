@@ -78,6 +78,7 @@ int main(){
 
         float deltaTime = GetFrameTime();
 
+
         // Save the player's position before movement.
         // 1. Remember where we were
         Vector2 oldPos = player.position;
@@ -93,7 +94,14 @@ int main(){
         if(hitsSolid(hitbox, solids)){
             player.position = oldPos;
         }
-        
+
+        // Make the window fullscreen when
+        if(IsKeyPressed(KEY_F11)){
+            ToggleFullscreen();
+            IsWindowMaximized();
+        }
+
+
 
         // ==========================================
         // Camera angle that follows the player
