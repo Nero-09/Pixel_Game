@@ -22,7 +22,8 @@ void loadPlayerTexture(Player& player)
 
 
 
-    player.position = {400, 225};
+    player.position = { 551, 765};
+    // player.position = { 551, 765};
     player.movementSpeed = 50.0f;
 
     player.currentIdleFrame = 0;

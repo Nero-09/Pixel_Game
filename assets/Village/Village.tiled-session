@@ -1,0 +1,218 @@
+{
+    "activeFile": "/home/abc1/Desktop/PixelGame/assets/Backup/village.tmx",
+    "expandedProjectPaths": [
+        "."
+    ],
+    "file.lastUsedOpenFilter": "All Files (*)",
+    "fileStates": {
+        "": {
+            "scaleInDock": 1,
+            "scaleInEditor": 1
+        },
+        "#Grass": {
+            "scaleInDock": 1
+        },
+        "#Grass0": {
+            "scaleInDock": 1
+        },
+        "#Grass1": {
+            "scaleInDock": 1
+        },
+        "#Grass_1": {
+            "scaleInDock": 1
+        },
+        "#Ground": {
+            "scaleInDock": 1
+        },
+        "#Ground_path": {
+            "scaleInDock": 0.75
+        },
+        "#Medieval Forest Village Tileset Atlas": {
+            "scaleInDock": 0.25
+        },
+        "#buildings": {
+            "scaleInDock": 1
+        },
+        "#bush": {
+            "scaleInDock": 1
+        },
+        "#fence": {
+            "scaleInDock": 1
+        },
+        "#grass": {
+            "scaleInDock": 1
+        },
+        "#ground_path_atlas_exact_32px": {
+            "scaleInDock": 1
+        },
+        "#grounds": {
+            "scaleInDock": 1
+        },
+        "#house": {
+            "scaleInDock": 1
+        },
+        "#path": {
+            "scaleInDock": 1
+        },
+        "#path.1": {
+            "scaleInDock": 1
+        },
+        "#path0": {
+            "scaleInDock": 1
+        },
+        "#path1": {
+            "scaleInDock": 1
+        },
+        "#path2": {
+            "scaleInDock": 1
+        },
+        "#path3": {
+            "scaleInDock": 1
+        },
+        "#tree": {
+            "scaleInDock": 1
+        },
+        "#tree1": {
+            "scaleInDock": 1
+        },
+        "/home/abc1/Desktop/PixelGame/assets/Backup/village.tmx": {
+            "scale": 1,
+            "selectedLayer": 0,
+            "viewCenter": {
+                "x": 804.5,
+                "y": 909.5
+            }
+        },
+        "/home/abc1/Desktop/PixelGame/assets/Backup/village.tmx#Grass": {
+            "scaleInDock": 1
+        },
+        "/home/abc1/Desktop/PixelGame/assets/Backup/village.tmx#Lamp": {
+            "scaleInDock": 1
+        },
+        "/home/abc1/Desktop/PixelGame/assets/Backup/village.tmx#bush": {
+            "scaleInDock": 1
+        },
+        "/home/abc1/Desktop/PixelGame/assets/Backup/village.tmx#fence": {
+            "scaleInDock": 1
+        },
+        "/home/abc1/Desktop/PixelGame/assets/Backup/village.tmx#grounds": {
+            "scaleInDock": 1
+        },
+        "/home/abc1/Desktop/PixelGame/assets/Backup/village.tmx#house": {
+            "scaleInDock": 1
+        },
+        "/home/abc1/Desktop/PixelGame/assets/Backup/village.tmx#house2": {
+            "scaleInDock": 1
+        },
+        "/home/abc1/Desktop/PixelGame/assets/Backup/village.tmx#shop": {
+            "scaleInDock": 1
+        },
+        "/home/abc1/Desktop/PixelGame/assets/Backup/village.tmx#tree1": {
+            "scaleInDock": 1
+        },
+        "/home/abc1/Desktop/PixelGame/assets/Backup/village.tmx#tree2": {
+            "scaleInDock": 1
+        },
+        "/home/abc1/Desktop/PixelGame/assets/Backup/village.tmx#well": {
+            "scaleInDock": 1
+        },
+        "/home/abc1/Desktop/Test Map/Pixel-Art Lavender Cobblestone Tile.tsx": {
+            "scaleInDock": 1,
+            "scaleInEditor": 1
+        },
+        "Village.tmx": {
+            "scale": 0.75,
+            "selectedLayer": 0,
+            "viewCenter": {
+                "x": 580.6666666666665,
+                "y": 571.3333333333333
+            }
+        },
+        "Village.tmx#Grass": {
+            "scaleInDock": 4
+        },
+        "Village.tmx#Ground_path": {
+            "scaleInDock": 1
+        },
+        "Village.tmx#Tree": {
+            "scaleInDock": 1
+        },
+        "Village.tmx#fence": {
+            "scaleInDock": 1
+        },
+        "Village.tmx#grounds": {
+            "scaleInDock": 3
+        },
+        "Village.tmx#house": {
+            "scaleInDock": 1.1172
+        },
+        "Village.tmx#tree1": {
+            "scaleInDock": 1
+        },
+        "village.tmx": {
+            "scale": 1,
+            "selectedLayer": 3,
+            "viewCenter": {
+                "x": 800.5,
+                "y": 799.5
+            }
+        },
+        "village.tmx#Grass": {
+            "scaleInDock": 1
+        },
+        "village.tmx#Lamp": {
+            "scaleInDock": 1
+        },
+        "village.tmx#bush": {
+            "scaleInDock": 1.5
+        },
+        "village.tmx#fence": {
+            "scaleInDock": 1
+        },
+        "village.tmx#grounds": {
+            "scaleInDock": 2
+        },
+        "village.tmx#house": {
+            "scaleInDock": 1
+        },
+        "village.tmx#house2": {
+            "scaleInDock": 1
+        },
+        "village.tmx#shop": {
+            "scaleInDock": 1
+        },
+        "village.tmx#tree1": {
+            "scaleInDock": 1
+        },
+        "village.tmx#tree2": {
+            "scaleInDock": 1
+        },
+        "village.tmx#well": {
+            "scaleInDock": 1
+        }
+    },
+    "last.exportedFilePath": "/home/abc1/Desktop/PixelGame/assets/Backup",
+    "last.imagePath": "/home/abc1/Desktop",
+    "map.height": 50,
+    "map.lastUsedExportFilter": "JSON map files (*.tmj *.json)",
+    "map.lastUsedFormat": "tmx",
+    "map.tileHeight": 32,
+    "map.tileWidth": 32,
+    "map.width": 50,
+    "openFiles": [
+        "village.tmx",
+        "/home/abc1/Desktop/PixelGame/assets/Backup/village.tmx"
+    ],
+    "project": "Village.tiled-project",
+    "recentFiles": [
+        "village.tmx",
+        "/home/abc1/Desktop/PixelGame/assets/Backup/village.tmx",
+        "Village.tmx",
+        "/home/abc1/Desktop/Test Map/Pixel-Art Lavender Cobblestone Tile.tsx"
+    ],
+    "tileset.embedInMap": true,
+    "tileset.tileSize": {
+        "height": 32,
+        "width": 32
+    }
+}

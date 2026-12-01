@@ -1,12 +1,6 @@
 
 #include <raylib.h>
-#include <raymath.h>
-#include <vector>
 #include <string>
-#include <fstream>
-
-#include <nlohmann/json.hpp>
-using json = nlohmann::json;
 
 #include "map/tileMap.hpp"
 #include "player/player.hpp"
@@ -34,9 +28,8 @@ int main(){
     // ==========================================
     // Names of the components of the map
     // ==========================================
-
-    std::vector<std::string> behindPlayer = {"Grass", "Ground", "Bushes", "Props"};
-    std::vector<std::string> abovePlayer  = {"Roof", "Trees"};
+    std::vector<std::string> behindPlayer = {"Ground", "Bush and Fence", "House", "Shop", "Pond"};
+    std::vector<std::string> abovePlayer  = {"Trees"};
 
     Color BackgroundCharcoal = { 40, 40, 40, 255 };
 
@@ -61,10 +54,7 @@ int main(){
 
     Npc npc;
     loadNpcTexture(npc);
-    // std::vector<Rectangle> npcRect = getNpcRec(npc, map);
-    // getNpcRec(map);
-    // Texture2D loadNpc = lodaNpcTexture();
-
+   
     // =======================================
     // Camera
     // =======================================
@@ -72,7 +62,8 @@ int main(){
     camera.target = (Vector2){ player.position.x + 20.0f, player.position.y + 20.0f };
     camera.offset = (Vector2){ GetRenderWidth()/2.0f, GetRenderHeight()/2.0f };
     camera.rotation = 0.0f;
-    camera.zoom = 3.0f;
+    camera.zoom = 2.0f;
+
 
     // Sets the FPS
     SetTargetFPS(60);
@@ -107,7 +98,7 @@ int main(){
         camera.target = (Vector2){ player.position.x + 20, player.position.y + 20 };
 
         // ==========================================
-        // 7. DRAWING
+        // DRAWING
         // ==========================================
 
         BeginDrawing();
@@ -118,20 +109,20 @@ int main(){
 
         BeginMode2D(camera);
 
-        // for(const auto &tileSetsName : tileSets){
-        //     drawTileLayer(map, tileSetsName, mapWidth, tilesheets);
-        // }
 
-        for(const auto &name : behindPlayer){
-            drawTileLayer(map, name, mapWidth, tilesheets);
+        // Draws Everything behind the player
+        for(const auto &behind: behindPlayer){
+            drawTileLayer(map, behind, mapWidth, tilesheets);
         }
 
-
-        // for(const auto &behind: behidPlayer){
-        //     drawTileLayer(map, behind, mapWidth, tilesheets);
-        // }
-
-        DrawTextureRec(npc.npcWizardTexture, npc.npcWizardRec, { 410, 230}, WHITE);
+        DrawTexturePro(
+            npc.npcWizardTexture,
+            npc.npcWizardRec,
+            {410, 230, 64, 64},
+            {0, 0},
+            0.0f,
+            WHITE
+        );
 
         // Draws the Player
         if(player.isPlayerWalking){
@@ -150,7 +141,7 @@ int main(){
             DrawTextureRec(player.idleTexture, player.idleFrameRec,player.position,WHITE);
         }
 
-        // 3. Everything in front of the player
+        // Draws everything in front of the player
         for(const auto &name : abovePlayer){
             drawTileLayer(map, name, mapWidth, tilesheets);
         }
@@ -164,7 +155,7 @@ int main(){
     }
 
     // ==========================================
-    // 14. CLEANUP
+    // CLEANUP
     // ==========================================
 
     unloadPlayer(player);

@@ -20,19 +20,19 @@ void loadNpcTexture(Npc &npc){
 
 void runNpcWizardAnimation(Npc &npc, const json &map){
     
-   for (const auto& layer : map["layers"]) {
-    std::string layerName = layer.value("name", "Objects Not Found");
+//    for (const auto& layer : map["layers"]) {
+//     std::string layerName = layer.value("name", "Objects Not Found");
 
-        if (layerName == "Npc" && layer.contains("objects")) {
-            for (const auto& obj : layer["objects"]) {
-                float x = obj.value("x", 0.0f);
-                float y = obj.value("y", 0.0f);
+//         if (layerName == "Npc" && layer.contains("objects")) {
+//             for (const auto& obj : layer["objects"]) {
+//                 float x = obj.value("x", 0.0f);
+//                 float y = obj.value("y", 0.0f);
         
 
-                npc.npcPosition = {x, y};
-            }
-        }
-    }    
+//                 npc.npcPosition = {x, y};
+//             }
+//         }
+//     }    
 
     npc.framesCounter++;
 

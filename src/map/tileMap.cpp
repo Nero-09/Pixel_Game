@@ -1,10 +1,10 @@
 #include "tileMap.hpp"
 
-
 void loadMap(json &mapFile, std::vector<TileSheet> &tilesheets, int &mapWidth, int &mapHeight){
 
     // Get the exported json/tmj map
-    std::ifstream file("./assets/beta-map.tmj");
+    // std::ifstream file("./assets/beta-map.tmj");
+    std::ifstream file("./assets/Village/village.tmj");
 
     if(!file.is_open()){
         TraceLog(LOG_ERROR, "Json/Tmj File not Found");
@@ -14,6 +14,7 @@ void loadMap(json &mapFile, std::vector<TileSheet> &tilesheets, int &mapWidth, i
     // Parse the JSON file.
     // The false argument prevents parsing errors from immediately throwing.
     mapFile = json::parse(file, nullptr, false);
+
 
     if(mapFile.is_discarded()){
         if(mapFile.is_discarded()){
@@ -33,7 +34,7 @@ void loadMap(json &mapFile, std::vector<TileSheet> &tilesheets, int &mapWidth, i
         // Build the image from json file
         // Example: path/to/file
         
-        std::string imagePath = "./assets/";
+        std::string imagePath = "./assets/Village/";
         std::string image = imagePath + mapRender.value("image", "error in loading image");
 
         // Load the tilesheet image into GPU memory
@@ -47,7 +48,7 @@ void loadMap(json &mapFile, std::vector<TileSheet> &tilesheets, int &mapWidth, i
             }
 
             CloseWindow();
-
+            // Need something here that tells program to stop the program because texture is not loaded 
         }
 
         // Create a TileSheet object and store its information
@@ -66,7 +67,6 @@ void loadMap(json &mapFile, std::vector<TileSheet> &tilesheets, int &mapWidth, i
         mapWidth = mapFile.value("width", -1);
         mapHeight = mapFile.value("height", -1);
     }
-
 }
 
 
@@ -83,6 +83,11 @@ void loadMap(json &mapFile, std::vector<TileSheet> &tilesheets, int &mapWidth, i
 void drawTileLayer(const json &map, const std::string &tileName, int mapWidth, std::vector<TileSheet> &tilesheets)
 {
     for(const auto &layer : map["layers"]){
+
+        // Gets dimension of the entire map i.e 16x16 or 32x32
+        const int tileW = map.value("tilewidth", 32);
+        const int tileH = map.value("tileheight", 32);
+
         // Read the current layer's name.
         std::string layerName = layer.value("name", "Unknown");
 
@@ -91,9 +96,6 @@ void drawTileLayer(const json &map, const std::string &tileName, int mapWidth, s
 
                 // Get the array containing all tile IDs in this layer.
                 const auto &cells = layer["data"];
-
-                // TraceLog(LOG_INFO, "Ground cells: %d", (int)cells.size());
-                // TraceLog(LOG_INFO, ("Found The Ground"));
 
                 // ==========================================
                 // READ EACH CELL
@@ -104,7 +106,9 @@ void drawTileLayer(const json &map, const std::string &tileName, int mapWidth, s
                 for (int i = 0; i < cells.size(); ++i) {
 
                     // Read the global tile ID (GID).
-                    int id = cells[i].get<int>();
+                    // int id = cells[i].get<int>();
+                    int id = cells[i].get<unsigned>() & 0x0FFFFFFF;
+                    
 
                     // ID 0 means this cell is empty.
                     if(id > 0){
@@ -119,8 +123,6 @@ void drawTileLayer(const json &map, const std::string &tileName, int mapWidth, s
                         // So this tile is at column 3, row 2.
                         int row = i / mapWidth;
                         int column = i % mapWidth;
-
-                        // TraceLog(LOG_INFO,"Row: %d, Column: %d", row, column);
 
                         // ==========================================
                         //  FIND THE CORRECT TILESET
@@ -156,8 +158,8 @@ void drawTileLayer(const json &map, const std::string &tileName, int mapWidth, s
                                 // Find the pixel position of the tile
                                 // INSIDE the tilesheet image.
                                 // Each tile is 16x16 pixels.
-                                int sourceX = tileColumn * 16;
-                                int sourceY = tileRow * 16;
+                                int sourceX = tileColumn * tileW;
+                                int sourceY = tileRow * tileH;
 
                                 // ==========================================
                                 //  DESTINATION COORDINATES
@@ -167,14 +169,14 @@ void drawTileLayer(const json &map, const std::string &tileName, int mapWidth, s
                                 // INSIDE the game window.
                                 //
                                 // Map coordinates are converted into pixels.
-                                int destX = column * 16;
-                                int destY = row * 16;
+                                int destX = column * tileW;
+                                int destY = row * tileH;
 
                                 Vector2 position = { (float)destX, (float)destY };
 
                                 // Rectangle selects the tile's pixels
                                 // from the original tilesheet.
-                                Rectangle groundRec = {(float)sourceX, (float)sourceY, 16.0f, 16.0f};
+                                Rectangle groundRec = {(float)sourceX, (float)sourceY, (float)tileW, (float)tileH};
 
                                 // Draw the selected part of the tilesheet
                                 // at the destination position.

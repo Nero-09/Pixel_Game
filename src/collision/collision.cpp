@@ -12,7 +12,6 @@ std::vector<Rectangle>getCollisionRects(const json &map){
 
         if(layerName == "Collision"){
             const auto& data = layer["data"];
-            // std::cout << "Collision: " << data.size() << "\n";
 
 
             for(size_t i = 0; i < data.size(); i++){
