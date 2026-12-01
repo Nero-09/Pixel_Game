@@ -11,6 +11,7 @@ int main(){
     const int screenWidth = 800;
     const int screenHeight = 800;
 
+    
     // Make the window resizable before initializing it.
     SetConfigFlags(FLAG_WINDOW_RESIZABLE);
     InitWindow(screenWidth, screenHeight, "Pixel Game");
@@ -28,7 +29,7 @@ int main(){
     // ==========================================
     // Names of the components of the map
     // ==========================================
-    std::vector<std::string> behindPlayer = {"Ground", "Bush and Fence", "House", "Shop", "Pond"};
+    std::vector<std::string> behindPlayer = {"Ground", "Bush and Fence", "House", "Shop", "Pond", "Hiding Ground"};
     std::vector<std::string> abovePlayer  = {"Trees"};
 
     Color BackgroundCharcoal = { 40, 40, 40, 255 };
@@ -60,7 +61,8 @@ int main(){
     // =======================================
     Camera2D camera = { 0 };
     camera.target = (Vector2){ player.position.x + 20.0f, player.position.y + 20.0f };
-    camera.offset = (Vector2){ GetRenderWidth()/2.0f, GetRenderHeight()/2.0f };
+    // camera.offset = (Vector2){ GetRenderWidth()/2.0f, GetRenderHeight()/2.0f };
+    camera.offset = (Vector2){ GetScreenWidth()/2.0f, GetScreenHeight()/2.0f };
     camera.rotation = 0.0f;
     camera.zoom = 2.0f;
 
@@ -91,11 +93,13 @@ int main(){
         if(hitsSolid(hitbox, solids)){
             player.position = oldPos;
         }
+        
 
         // ==========================================
         // Camera angle that follows the player
         // ==========================================
         camera.target = (Vector2){ player.position.x + 20, player.position.y + 20 };
+        camera.offset = (Vector2){ GetScreenWidth()/2.0f, GetScreenHeight()/2.0f };
 
         // ==========================================
         // DRAWING
@@ -114,11 +118,12 @@ int main(){
         for(const auto &behind: behindPlayer){
             drawTileLayer(map, behind, mapWidth, tilesheets);
         }
+        
 
         DrawTexturePro(
             npc.npcWizardTexture,
             npc.npcWizardRec,
-            {410, 230, 64, 64},
+            {545, 770, 40, 100},
             {0, 0},
             0.0f,
             WHITE
