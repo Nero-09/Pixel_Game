@@ -5,8 +5,8 @@ void loadNpcTexture(Npc &npc){
     // npc.npcWizardTexture = LoadTexture("./assets/Pixel Crawler/Entities/Npc's/Wizzard/Idle/-Sheet.png");
     // npc.npcWizardTexture = LoadTexture("./assets/custom/Male Character.png");
     // npc.npcWizardTexture = LoadTexture("./assets/Village/pngs/mainCharacter.png");
-    npc.npcWizardTexture = LoadTexture("./assets/Village/pngs/sized.png");
-
+    npc.npcWizardTexture = LoadTexture("./assets/Village/pngs/achilles_idle.png");
+    // npc.npcWizardTexture = LoadTexture("./assets/Village/pngs/chibi.png");
     npc.framesCounter = 0;
     npc.frameSpeed = 5;
     npc.currentIdleFrame = 0;
@@ -47,7 +47,5 @@ void runNpcWizardAnimation(Npc &npc, const json &map){
 
         npc.npcWizardRec.x = (float)npc.currentIdleFrame * npc.npcWizardRec.width;
     }
-
-
 
 }

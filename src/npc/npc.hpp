@@ -9,9 +9,6 @@ struct Npc
 {
     Vector2 npcPosition;
     Texture2D npcWizardTexture;
-
-
-
     Rectangle npcWizardRec;
 
     int framesCounter;

@@ -6,6 +6,7 @@ void loadPlayerTexture(Player& player)
 
     player.idleTexture = LoadTexture(
         "assets/custom/idle.png"
+        // ".assets/Village/pngs/achilles_idle.png"
     );
  
     player.walkTexture = LoadTexture(
@@ -24,7 +25,7 @@ void loadPlayerTexture(Player& player)
 
     player.position = { 551, 765};
     // player.position = { 551, 765};
-    player.movementSpeed = 50.0f;
+    player.movementSpeed = 90.0f;
 
     player.currentIdleFrame = 0;
     player.framesCounter = 0;
